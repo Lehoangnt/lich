@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lịch Ca Làm Việc Intel</title>
+  <style>
+    :root {
+      --intel-blue: #00c6ff;
+      --intel-dark: #0072ff;
+      
+      /* Màu kính mờ Pastel cho các Kíp ca làm việc */
+      --kip-a: rgba(52, 211, 153, 0.15);
+      --kip-b: rgba(251, 191, 36, 0.15);
+      --kip-c: rgba(248, 113, 113, 0.15);
+      --kip-d: rgba(96, 165, 250, 0.15);
+      --kip-ac: rgba(251, 146, 60, 0.15);
+      --kip-bd: rgba(167, 139, 250, 0.15);
+
+      --kip-a-text: #34d399;
+      --kip-b-text: #fbbf24;
+      --kip-c-text: #f87171;
+      --kip-d-text: #60a5fa;
+      --kip-ac-text: #fb923c;
+      --kip-bd-text: #a78bfa;
+
+      /* Lịch cá nhân làm việc thực tế */
+      --work-main: #3b82f6;
+      --work-main-text: #ffffff;
+      --work-sub: #f59e0b;
+      --work-sub-text: #ffffff;
+      --work-off: #10b981;
+      --work-off-text: #ffffff;
+
+      /* Cấu hình ngày Lễ/Tết */
+      --holiday-bg: rgba(244, 63, 94, 0.2);
+      --holiday-text: #fda4af;
+      --holiday-border: #f43f5e;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      /* Nền tối sâu thẳm tỏa sắc tím hồng mờ ảo */
+      background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, #0f172a 100%);
+      background-attachment: fixed;
+      margin: 0;
+      padding: 20px;
+      color: #f1f5f9;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Hiệu ứng mây phát sáng trôi dạt phía sau */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 30%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: absolute;
+      bottom: 20%;
+      right: 20%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.12) 0%, transparent 70%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Thẻ Header dạng kính siêu mờ trong suốt */
+    .header-card {
+      background: rgba(15, 23, 42, 0.45) !important;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffffff 30%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .header-title p {
+      margin: 6px 0 0;
+      color: #94a3b8;
+      font-size: 13.5px;
+    }
+
+    /* Bảng điều khiển */
+    .controls {
+      background: rgba(15, 23, 42, 0.35) !important;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 18px 24px;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .control-group label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    select, input {
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(30, 41, 59, 0.6);
+      font-size: 13.5px;
+      color: #f1f5f9;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    select:focus, input:focus {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    /* Nút tải lịch iOS phát sáng xanh */
+    .btn-ios {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: white;
+      border: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 20px rgba(16, 185, 129, 0.25);
+      transition: all 0.2s ease;
+      margin-left: auto;
+    }
+
+    .btn-ios:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-ios:active {
+      transform: translateY(1px);
+    }
+
+    /* Container bao bọc bảng */
+    .table-container {
+      background: rgba(15, 23, 42, 0.35) !important;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+      overflow-x: auto;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 3px 3px; /* Phân rã dạng lưới ô tinh tế */
+      width: 100%;
+      min-width: 950px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: none !important;
+      padding: 10px 4px;
+      min-width: 34px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    tr:hover td:not(.row-header) {
+      filter: brightness(1.15);
+    }
+
+    /* Cố định cột tiêu đề hàng trên nền kính mờ tối */
+    th.row-header {
+      text-align: left;
+      padding-left: 14px;
+      min-width: 145px;
+      background: rgba(15, 23, 42, 0.85) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      position: sticky;
+      left: 0;
+      z-index: 10;
+      font-weight: 700;
+      color: #cbd5e1;
+      box-shadow: 3px 0 10px rgba(0, 0, 0, 0.2);
+      border-radius: 6px 0 0 6px;
+    }
+
+    /* Định hình các hàng thông tin */
+    .ww-row {
+      background-color: rgba(30, 41, 59, 0.4);
+      font-weight: 700;
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .dow-row {
+      background-color: rgba(30, 41, 59, 0.55);
+      font-weight: 700;
+      color: #94a3b8;
+    }
+
+    .sun {
+      color: #f87171 !important;
+      text-shadow: 0 0 8px rgba(248, 113, 113, 0.3);
+    }
+
+    .date-row {
+      font-weight: 800;
+      font-size: 14px;
+      color: #f8fafc;
+      background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    /* Quầng sáng Neon cho ngày hôm nay (Today) */
+    .today-col {
+      outline: 2px solid #3b82f6 !important;
+      outline-offset: -2px;
+      box-shadow: 0 0 15px rgba(59, 130, 246, 0.4) !important;
+      background-color: rgba(59, 130, 246, 0.15) !important;
+      font-weight: 900 !important;
+    }
+
+    /* Ngày nghỉ lễ */
+    .holiday-row td {
+      background-color: rgba(244, 63, 94, 0.03);
+      font-size: 11px;
+      line-height: 1.3;
+    }
+
+    .holiday-cell {
+      background-color: var(--holiday-bg) !important;
+      color: var(--holiday-text) !important;
+      font-weight: 700;
+      border-bottom: 2px solid var(--holiday-border) !important;
+    }
+
+    /* Áp dụng màu kíp với hiệu ứng phát sáng mờ (Glow) */
+    .cell-A { background-color: var(--kip-a); color: var(--kip-a-text); }
+    .cell-B { background-color: var(--kip-b); color: var(--kip-b-text); }
+    .cell-C { background-color: var(--kip-c); color: var(--kip-c-text); }
+    .cell-D { background-color: var(--kip-d); color: var(--kip-d-text); }
+    .cell-AC { background-color: var(--kip-ac); color: var(--kip-ac-text); }
+    .cell-BD { background-color: var(--kip-bd); color: var(--kip-bd-text); }
+
+    /* Trạng thái làm việc cá nhân của bạn */
+    .st-main {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: var(--work-main-text) !important;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(37, 99, 235, 0.4);
+    }
+
+    .st-sub {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%) !important;
+      color: var(--work-sub-text) !important;
+      font-weight: 700;
+      box-shadow: 0 0 12px rgba(217, 119, 6, 0.4);
+    }
+
+    .st-off {
+      background: rgba(16, 185, 129, 0.15) !important;
+      color: #34d399 !important;
+      border: 1px solid rgba(16, 185, 129, 0.3) !important;
+      font-weight: 600;
+    }
+
+    /* Hoạt họa lấp lánh khi chọn kíp lọc */
+    .highlight-selected {
+      animation: neon-pulse 2s infinite ease-in-out;
+    }
+
+    @keyframes neon-pulse {
+      0% { box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.4); }
+      50% { box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 1), 0 0 10px rgba(59, 130, 246, 0.5); }
+      100% { box-shadow: inset 0 0 0 2px rgba(59, 130, 246, 0.4); }
+    }
+
+    /* Khối widget Live Clock và Thông tin bổ sung */
+    #today-live-bar span {
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    #weather-box, #stock-box {
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.04) !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Khung tiêu đề đầu trang -->
+  <div class="header-card">
+    <div class="header-title">
+      <h1>🗓️ Calendar Intel Việt Nam</h1>
+      <p>🥰 Intel In My Heart</p>
+      <div id="today-info" style="margin-top: 4px;"></div>
+    </div>
+    
+    <div id="today-live-bar" style="margin-top: 6px; font-size: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 6px;">
+      <span id="live-clock" style="font-weight: 700; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 999px;">--:--:--</span>
+      <span id="day-night-badge" style="font-weight: 600; background: rgba(255,255,255,0.1); padding: 2px 8px; border-radius: 999px;">--</span>
+      <span id="today-shift-badge" style="font-weight: 700; background: rgba(255,255,255,0.15); padding: 2px 10px; border-radius: 999px;">Hôm nay: Đang tính...</span>
+    </div>
+
+    <!-- Khối thời tiết và cổ phiếu INTC -->
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; flex-shrink: 0;">
+      <div id="weather-box" style="display: flex; flex-direction: column; justify-content: space-between; text-align: right; padding: 7px 10px; border-radius: 10px; min-width: 92px;">
+        <div id="weather-temp" style="font-size: 16px; font-weight: 700; line-height: 1.2;">--°C</div>
+        <div id="weather-desc" style="font-size: 11px; opacity: 0.92; margin-top: 2px;">Đang tải...</div>
+        <div id="weather-loc" style="font-size: 10px; opacity: 0.78; margin-top: 1px;">TP.HCM</div>
+      </div>
+      <div id="stock-box" style="display: flex; flex-direction: column; justify-content: space-between; text-align: right; padding: 7px 10px; border-radius: 10px; min-width: 92px;">
+        <div id="stock-price" style="font-size: 16px; font-weight: 700; line-height: 1.2;">$--.--</div>
+        <div id="stock-change" style="font-size: 11px; opacity: 0.92; margin-top: 2px;">Đang tải...</div>
+        <div style="font-size: 10px; opacity: 0.78; margin-top: 1px; font-weight: 600;">INTC</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bộ lọc điều khiển lịch -->
+  <div class="controls">
+    <div class="control-group">
+      <label>Tháng:</label>
+      <select id="select-month" onchange="renderCalendars()">
+        <option value="1">Tháng 1</option>
+        <option value="2">Tháng 2</option>
+        <option value="3">Tháng 3</option>
+        <option value="4">Tháng 4</option>
+        <option value="5">Tháng 5</option>
+        <option value="6">Tháng 6</option>
+        <option value="7">Tháng 7</option>
+        <option value="8">Tháng 8</option>
+        <option value="9">Tháng 9</option>
+        <option value="10">Tháng 10</option>
+        <option value="11" selected>Tháng 11</option>
+        <option value="12">Tháng 12</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Năm:</label>
+      <select id="select-year" onchange="renderCalendars()">
+        <option value="2026" selected>2026</option>
+        <option value="2027">2027</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Chế độ ca / xuất iOS:</label>
+      <select id="select-kip" onchange="renderCalendars()">
+        <option value="MY_A1" selected>Lịch của tôi (A1 + A123)</option>
+        <option value="ALL_SHIFTS">Tất cả các ca (Ngày + Đêm)</option>
+        <option value="A123">Kíp Chính: A123</option>
+        <option value="B123">Kíp Chính: B123</option>
+        <option value="C123">Kíp Chính: C123</option>
+        <option value="D123">Kíp Chính: D123</option>
+        <option value="A1">Subteam: A1</option>
+        <option value="A2">Subteam: A2</option>
+        <option value="A3">Subteam: A3</option>
+        <option value="AC4">Subteam: AC4</option>
+        <option value="BD4">Subteam: BD4</option>
+      </select>
+    </div>
+    <button class="btn-ios" onclick="exportToICS()">
+      📅 Tải Lịch (.ics) cho iPhone
+    </button>
+  </div>
+
+  <!-- Wrapper kết xuất bảng lịch động -->
+  <div id="calendars-wrapper"></div>
+
+  <script>
+    const BASE_SUN_2026 = new Date(2026, 10, 1); // 01/11/2026 (CN) = 45.0
+    const BASE_WW_2026 = 45;
+    const BASE_SUN_2027 = new Date(2026, 11, 27); // 27/12/2026 (CN) = 1.0
+    const BASE_WW_2027 = 1;
+
+    // Lễ cố định theo Dương lịch
+    const FIXED_SOLAR_HOLIDAYS = {
+      "01-01": { name: "Tết Dương lịch", short: "Tết Tây", isOff: true },
+      "04-30": { name: "Ngày Giải phóng miền Nam (30/4)", short: "30/4", isOff: true },
+      "05-01": { name: "Ngày Quốc tế Lao động (1/5)", short: "1/5", isOff: true },
+      "07-27": { name: "Ngày Thương binh - Liệt sĩ (27/7)", short: "27/7", isOff: true },
+      "09-02": { name: "Ngày Quốc khánh (2/9)", short: "Quốc khánh", isOff: true },
+      "11-24": { name: "Ngày Văn hóa Việt Nam (24/11)", short: "Văn Hóa", isOff: true },
+      "12-25": { name: "Giáng sinh", short: "Giáng sinh", isOff: false }
+    };
+
+    // Lễ đặc thù theo năm
+    const SPECIFIC_HOLIDAYS = {
+      "2027-01-02": { name: "Nghỉ Tết Dương lịch (2/1)", short: "Nghỉ Tết", isOff: true },
+      "2027-01-03": { name: "Nghỉ Tết Dương lịch (3/1)", short: "Nghỉ Tết", isOff: true },
+      "2027-02-04": { name: "28 Tết (Nghỉ Tết Nguyên đán)", short: "28 Tết", isOff: true },
+      "2027-02-05": { name: "29 Tết / Giao thừa", short: "29 Tết", isOff: true },
+      "2027-02-06": { name: "Mùng 1 Tết Đinh Mùi", short: "Mùng 1", isOff: true },
+      "2027-02-07": { name: "Mùng 2 Tết Đinh Mùi", short: "Mùng 2", isOff: true },
+      "2027-02-08": { name: "Mùng 3 Tết Đinh Mùi", short: "Mùng 3", isOff: true },
+      "2027-02-09": { name: "Mùng 4 Tết (Nghỉ Tết Nguyên đán)", short: "Mùng 4", isOff: true },
+      "2027-02-10": { name: "Mùng 5 Tết (Nghỉ Tết Nguyên đán)", short: "Mùng 5", isOff: true },
+      "2027-04-16": { name: "Giỗ Tổ Hùng Vương (10/3 ÂL)", short: "Giỗ Tổ", isOff: true },
+      "2027-05-03": { name: "Nghỉ bù lễ 30/4 - 1/5", short: "Nghỉ lễ", isOff: true },
+      "2027-09-03": { name: "Nghỉ lễ Quốc khánh (3/9)", short: "Nghỉ lễ", isOff: true }
+    };
+
+    const FIXED_USER_DAYS = {
+      "2026-11-29": { status: "OFF", label: "NGHỈ" },
+      "2027-01-01": { status: "OFF", label: "NGHỈ" },
+      "2027-01-02": { status: "OFF", label: "NGHỈ" },
+      "2027-01-07": { status: "OFF", label: "NGHỈ" },
+      "2027-01-08": { status: "OFF", label: "NGHỈ" },
+      "2027-01-09": { status: "OFF", label: "NGHỈ" }
+    };
+
+    // Cơ sở dữ liệu phân bổ ca kíp Intel
+    const MONTHS_DB = {
+      "2026-10": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31], dayC: ["D123","A123","A123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","D123","D123","D123","D123","B123","B123","B123"], dayHT: ["BD4","D2","BD4","A1","A2","A3","AC4","AC4","AC4","AC4","A1","A2","A3","AC4","AC4","AC4","AC4","A1","A2","A3","AC4","AC4","AC4","AC4","A2","A3","B1","BD4","BD4","BD4","BD4"], nightC: ["C123","B123","B123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","C123","C123","A123","A123","C123","C123","C123"], nightHT: ["AC4","C2","AC4","B1","B2","B3","BD4","BD4","BD4","BD4","B1","B2","B3","BD4","BD4","BD4","BD4","B1","B2","B3","BD4","BD4","BD4","BD4","B2","B3","A1","AC4","AC4","AC4","AC4"] },
+      "2026-11": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], dayC: ["D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","C123","C123"], dayHT: ["B2","B3","B1","BD4","BD4","BD4","BD4","B2","B3","B1","BD4","BD4","BD4","BD4","B3","B1","A2","AC4","AC4","AC4","AC4","A3","A1","A2","AC4","AC4","AC4","AC4","A3","A1"], nightC: ["C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","D123","D123"], nightHT: ["A2","A3","A1","AC4","AC4","AC4","AC4","A2","A3","A1","AC4","AC4","AC4","AC4","A3","A1","B2","BD4","BD4","BD4","BD4","B3","B1","B2","BD4","BD4","BD4","BD4","B3","B1"] },
+      "2026-12": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31], dayC: ["C123","C123","A123","A123","A123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","C123","C123","B123","B123","B123"], dayHT: ["A2","AC4","AC4","AC4","AC4","A1","A2","B3","BD4","BD4","BD4","BD4","B2","B3","B1","BD4","BD4","BD4","BD4","B3","B1","B2","BD4","BD4","BD4","BD4","B1","B3","BD4","BD4","BD4"], nightC: ["D123","D123","B123","B123","B123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","D123","D123","A123","A123","A123"], nightHT: ["B2","BD4","BD4","BD4","BD4","B1","B2","A3","AC4","AC4","AC4","AC4","A2","A3","A1","AC4","AC4","AC4","AC4","A3","A1","A2","AC4","AC4","AC4","AC4","A1","A3","AC4","AC4","AC4"] },
+      "2027-01": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31], dayC: ["C123","C123","A123","A123","A123","A123","C123","C123","C123","A123","A123","A123","A123","C123","C123","C123","A123","A123","A123","A123","C123","C123","C123","B123","B123","B123","B123","D123","D123","D123","B123"], dayHT: ["B2","BD4","C1","C2","C3","AC4","AC4","AC4","AC4","C1","C2","C3","AC4","AC4","AC4","AC4","C1","C2","C3","AC4","AC4","AC4","AC4","C2","C3","D1","BD4","BD4","BD4","BD4","D2"], nightC: ["D123","D123","B123","B123","B123","B123","D123","D123","D123","B123","B123","B123","B123","D123","D123","D123","B123","B123","B123","B123","D123","D123","D123","A123","A123","A123","A123","C123","C123","C123","A123"], nightHT: ["A2","AC4","D1","D2","D3","BD4","BD4","BD4","BD4","D1","D2","D3","BD4","BD4","BD4","BD4","D1","D2","D3","BD4","BD4","BD4","BD4","D2","D3","C1","AC4","AC4","AC4","AC4","C2"] },
+      "2027-02": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28], dayC: ["B123","B123","B123","D123","D123","D123","B123","B123","B123","B123","D123","D123","D123","A123","A123","A123","A123","C123","C123","C123","A123","A123","A123","A123","C123","C123","C123","A123"], dayHT: ["D3","D1","BD4","BD4","BD4","BD4","D2","D3","D1","BD4","BD4","BD4","BD4","D3","D1","C2","AC4","AC4","AC4","AC4","C3","C1","C2","AC4","AC4","AC4","AC4","C3"], nightC: ["A123","A123","A123","C123","C123","C123","A123","A123","A123","A123","C123","C123","C123","B123","B123","B123","B123","D123","D123","D123","B123","B123","B123","B123","D123","D123","D123","B123"], nightHT: ["C3","C1","AC4","AC4","AC4","AC4","C2","C3","C1","AC4","AC4","AC4","AC4","C3","C1","D2","BD4","BD4","BD4","BD4","D3","D1","D2","BD4","BD4","BD4","BD4","D3"] },
+      "2027-03": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31], dayC: ["A123","A123","A123","C123","C123","C123","B123","B123","B123","B123","D123","D123","D123","B123","B123","B123","B123","D123","D123","D123","B123","B123","B123","B123","D123","D123","D123","A123","A123","D123","D123"], dayHT: ["C1","C2","AC4","AC4","AC4","AC4","C1","C2","D3","BD4","BD4","BD4","BD4","D2","D3","D1","BD4","BD4","BD4","BD4","D3","D1","D2","BD4","BD4","BD4","BD4","D1","D2","BD4","BD4"], nightC: ["B123","B123","B123","D123","D123","D123","A123","A123","A123","A123","C123","C123","C123","A123","A123","A123","A123","C123","C123","C123","A123","A123","A123","A123","C123","C123","C123","B123","B123","C123","C123"], nightHT: ["D1","D2","BD4","BD4","BD4","BD4","D1","D2","C3","AC4","AC4","AC4","AC4","C2","C3","C1","AC4","AC4","AC4","AC4","C3","C1","C2","AC4","AC4","AC4","AC4","C1","C2","AC4","AC4"] },
+      "2027-04": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], dayC: ["D123","A123","A123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","D123","D123","D123","D123","B123","B123"], dayHT: ["BD4","D3","BD4","A1","A2","A3","AC4","AC4","AC4","AC4","A1","A2","A3","AC4","AC4","AC4","AC4","A1","A2","A3","AC4","AC4","AC4","AC4","A2","A3","B1","BD4","BD4","BD4"], nightC: ["C123","B123","B123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","C123","C123","C123","C123","A123","A123"], nightHT: ["AC4","C3","AC4","B1","B2","B3","BD4","BD4","BD4","BD4","B1","B2","B3","BD4","BD4","BD4","BD4","B1","B2","B3","BD4","BD4","BD4","BD4","B2","B3","A1","AC4","AC4","AC4"] },
+      "2027-05": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31], dayC: ["B123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","C123","C123"], dayHT: ["BD4","B2","B3","B1","BD4","BD4","BD4","BD4","B2","B3","B1","BD4","BD4","BD4","BD4","B3","B1","A2","AC4","AC4","AC4","AC4","A3","A1","A2","AC4","AC4","AC4","AC4","A3","A1"], nightC: ["A123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","D123","D123"], nightHT: ["AC4","A2","A3","A1","AC4","AC4","AC4","AC4","A2","A3","A1","AC4","AC4","AC4","AC4","A3","A1","B2","BD4","BD4","BD4","BD4","B3","B1","B2","BD4","BD4","BD4","BD4","B3","B1"] },
+      "2027-06": { dates: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30], dayC: ["C123","C123","A123","A123","A123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","D123","D123","D123","D123","B123","B123","B123","C123","C123","B123","B123"], dayHT: ["A2","AC4","AC4","AC4","AC4","A1","A2","B3","BD4","BD4","BD4","BD4","B2","B3","B1","BD4","BD4","BD4","BD4","B3","B1","B2","BD4","BD4","BD4","BD4","B2","B1","AC4","AC4"], nightC: ["D123","D123","B123","B123","B123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","C123","C123","C123","C123","A123","A123","A123","D123","D123","A123","A123"], nightHT: ["B2","BD4","BD4","BD4","BD4","B1","B2","A3","AC4","AC4","AC4","AC4","A2","A3","A1","AC4","AC4","AC
